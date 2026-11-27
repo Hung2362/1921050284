@@ -1,5 +1,5 @@
 <?php
-include 'connect.php';
+include_once __DIR__ . '/../connect.php';
 
 // 1. Khởi tạo giá trị mặc định để tắt cảnh báo màu vàng
 $nguoidung = [
@@ -34,7 +34,7 @@ if (isset($_POST['tenDangNhap'])) {
     $sdt = $_POST['sdt'];
     $gioitinh = $_POST['gioitinh'];
 
-    $sql_update = "UPDATE nguoi_dung SET 
+    $sql_update = "UPDATE nguoi_dung SET
                     ten_dang_nhap = '$tenDangNhap',
                     mat_khau = '$matKhau',
                     email = '$email',
@@ -45,49 +45,39 @@ if (isset($_POST['tenDangNhap'])) {
                    WHERE id = '$id'";
 
     if (mysqli_query($conn, $sql_update)) {
-        header('Location: taikhoan.php');
+        header('Location: index.php?page=taikhoan');
         exit();
     } else {
         echo "<p style='color:red;'>Lỗi cập nhật: " . mysqli_error($conn) . "</p>";
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="vi">
+<style>
+    .khoi {
+        border: 1px solid black;
+        border-radius: 10px;
+        width: 280px;
+        margin: 5vh auto;
+        background-color: antiquewhite;
+        padding: 15px;
+    }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cập nhật tài khoản</title>
-    <style>
-        .khoi {
-            border: 1px solid black;
-            border-radius: 10px;
-            width: 280px;
-            margin: 5vh auto;
-            background-color: antiquewhite;
-            padding: 15px;
-        }
+    .i-text input {
+        padding: 5px;
+        margin: 8px 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
 
-        .i-text input {
-            padding: 5px;
-            margin: 8px 0;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        button {
-            padding: 7px;
-            width: 100%;
-            margin-top: 10px;
-        }
-    </style>
-</head>
-
-<body>
+    button {
+        padding: 7px;
+        width: 100%;
+        margin-top: 10px;
+    }
+</style>
     <div class="khoi">
         <h1>Cập nhật tài khoản</h1>
-        <form action="capnhattaikhoan.php?id=<?php echo $nguoidung['id']; ?>" method="POST">
+        <form action="index.php?page=capnhattaikhoan&amp;id=<?php echo $nguoidung['id']; ?>" method="POST">
             <div class="i-text">
                 <input type="text" name="tenDangNhap" value="<?php echo $nguoidung['ten_dang_nhap']; ?>"
                     placeholder="Tên đăng nhập" required>
@@ -120,6 +110,3 @@ if (isset($_POST['tenDangNhap'])) {
             <button type="submit">Cập nhật</button>
         </form>
     </div>
-</body>
-
-</html>

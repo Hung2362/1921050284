@@ -1,25 +1,15 @@
-<!DOCTYPE html>
-<html lang="vi">
+<h1>Tài khoản</h1>
+<a href="index.php?page=themtaikhoan">Thêm tài khoản</a>
+<br><br>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danh sách tài khoản</title>
-</head>
+<?php
+include_once __DIR__ . '/../connect.php';
+$sql = "SELECT * FROM nguoi_dung";
+$result = mysqli_query($conn, $sql);
+?>
 
-<body>
-    <h1>Tài khoản</h1>
-    <a href="themtaikhoan.php">Thêm tài khoản</a>
-    <br><br>
-
-    <?php
-    include 'connect.php';
-    $sql = "SELECT * FROM nguoi_dung";
-    $result = mysqli_query($conn, $sql);
-    ?>
-
-    <div>
-        <table border="1" cellpadding="8" cellspacing="0">
+<div>
+    <table border="1" cellpadding="8" cellspacing="0">
             <tr>
                 <th>ID</th>
                 <th>Tên đăng nhập</th>
@@ -40,12 +30,11 @@
                 <td><?php echo $row['so_dien_thoai']; ?></td>
                 <td><?php echo $row['gioi_tinh'] == 1 ? 'Nam' : 'Nữ'; ?></td>
                 <td>
-                    <a href="capnhattaikhoan.php?id=<?php echo $row['id']; ?>">Cập nhật</a>
+                    <a href="index.php?page=capnhattaikhoan&amp;id=<?php echo $row['id']; ?>">Cập nhật</a>
+                    <a href="index.php?page=xoataikhoan&amp;id=<?php echo $row['id']; ?>"
+                        onclick="return confirm('Bạn có chắc muốn xóa tài khoản này?');">Xóa</a>
                 </td>
             </tr>
             <?php } ?>
-        </table>
-    </div>
-</body>
-
-</html>
+    </table>
+</div>
