@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách video</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 24px 0;
+            font-family: Arial, sans-serif;
+            color: #222;
+        }
+
+        .video {
+            width: 60%;
+            margin: 0 auto 24px;
+        }
+
+        .video iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            border: 0;
+        }
+
+        .danh-sach {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            width: 60%;
+            margin: 0 auto;
+        }
+
+        .anh,
+        .img {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        .anh img,
+        .img img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .anh p,
+        .img p {
+            margin: 8px 0 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .video,
+            .danh-sach {
+                width: 90%;
+            }
+
+            .danh-sach {
+                flex-wrap: wrap;
+            }
+
+            .anh,
+            .img {
+                flex: 1 1 calc(50% - 16px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Khung xem video chính -->
+    <div class="video">
+        <iframe
+            src="https://www.youtube.com/embed/yszxOH4e5eA"
+            title="Trình phát video YouTube"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- Danh sách bốn video; bấm ảnh để phát video tương ứng -->
+    <div class="danh-sach">
+        <div class="anh">
+            <img src="1.png" alt="Ảnh thu nhỏ video Mối duyên vàng" data-src="https://www.youtube.com/embed/yszxOH4e5eA" onclick="chonVid(this)">
+            <p>Mối duyên vàng</p>
+        </div>
+
+        <div class="anh">
+            <img src="2.png" alt="Ảnh thu nhỏ video 2" data-src="https://www.youtube.com/embed/yszxOH4e5eA" onclick="chonVid(this)">
+            <p>Video 2</p>
+        </div>
+
+        <div class="anh">
+            <img src="3.png" alt="Ảnh thu nhỏ video 3" data-src="https://www.youtube.com/embed/SxS3V_-0Bzg" onclick="chonVid(this)">
+            <p>Video 3</p>
+        </div>
+
+        <div class="img">
+            <img src="4.png" alt="Ảnh thu nhỏ video 4" data-src="https://www.youtube.com/embed/RYYAKaf2h40" onclick="chonVid(this)">
+            <p>Video 4</p>
+        </div>
+    </div>
+
+    <script>
+        // Đổi video và bật tự động phát khi người dùng chọn ảnh thu nhỏ.
+        function chonVid(anh) {
+            var iframe = document.querySelector(".video iframe");
+            var duongDan = anh.getAttribute("data-src");
+
+            if (iframe && duongDan) {
+                iframe.src = duongDan + "?autoplay=1&mute=1";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 <?php
 include_once __DIR__ . '/../connect.php';
-$sql = "SELECT phim.id, phim.ten_phim, phim.dao_dien_id, phim.nam_phat_hanh,
+$sql = "SELECT phim.id, phim.ten_phim, phim.poster, phim.dao_dien_id, phim.nam_phat_hanh,
                    the_loai.ten_the_loai, dao_dien.ten_dao_dien
             FROM phim
             LEFT JOIN the_loai ON phim.the_loai_id = the_loai.id
@@ -27,6 +27,7 @@ function phim_h($value)
             <tr>
                 <th>ID</th>
                 <th>Tên phim</th>
+                <th>Poster</th>
                 <th>Đạo diễn</th>
                 <th>Năm phát hành</th>
                 <th>Thể loại</th>
@@ -36,6 +37,14 @@ function phim_h($value)
             <tr>
                 <td><?php echo phim_h($row['id']); ?></td>
                 <td><?php echo phim_h($row['ten_phim']); ?></td>
+                <td>
+                    <?php if (!empty($row['poster'])) { ?>
+                    <img src="<?php echo phim_h($row['poster']); ?>" width="80" height="110"
+                        style="object-fit: cover;" alt="Poster">
+                    <?php } else { ?>
+                    Chưa có ảnh
+                    <?php } ?>
+                </td>
                 <td><?php echo phim_h($row['ten_dao_dien']); ?></td>
                 <td><?php echo phim_h($row['nam_phat_hanh']); ?></td>
                 <td><?php echo phim_h($row['ten_the_loai']); ?></td>

@@ -52,12 +52,19 @@
             display: block;
             border-radius: 12px;
         }
+        .banner iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 0;
+        }
 
         .thong-tin-banner {
             position: absolute;
             bottom: 20px;
             left: 20px;
             width: 40%;
+            z-index: 1;
         }
 
         .nut-phat {
@@ -89,20 +96,24 @@
         }
         .danh-sach-phim {
             display: flex;
-            gap: 10px;
-            overflow-x: auto;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
         }
         .anh-phim {
-           width: 180px;
+           width: 19%;
            height: 105px;
            border-radius: 4px;
            object-fit: cover;
+           cursor: pointer;
         }
-        .anh-nhan-vat {
+        .anh-nhan-vat,
+        .anh-tron {
            width: 100px;
            height: 100px;
            border-radius: 50%;
            object-fit: cover;
+           flex-shrink: 0;
         }
         /* FOOTER */
         footer {
@@ -168,20 +179,17 @@
     <main>
         <!--Banner-->
         <div onclick="XemTrailer()" class="banner">
-            <img class="'banner.img" src="banner.webp" alt="">
+            <img class="banner-anh" src="banner.webp" alt="Banner giới thiệu">
         </div>
-
-        <div style="display:none;" class="banner">
-            <iframe class="banner.img" src=""
-            title="youTuBe video player" frameborder="0"
-            allow="accelerometer"; autopplay; clipboard-write; encryptrd-media; gỷoscopy;pictur></iframe>
-        </div>
-
-        
-
 
         <div class="banner">
-            <img class="banner-anh" src="banne.jpg" alt="Banner">
+            <iframe id="video-chinh"
+                src="https://www.youtube.com/embed/yszxOH4e5eA"
+                title="Trình phát video YouTube"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
             
             <div class="thong-tin-banner">
                 <h2>Cảnh Sát Trưởng Labrador</h2>
@@ -192,18 +200,17 @@
                 </div>
             </div>
         </div>
-        </div>
         <div class="danh-sach-the-loai">
             <div class="the-loai">
                 <div class="ten-the-loai">
                     <h2>Có thể bạn chưa xem</h2>
                 </div>
                 <div class="danh-sach-phim">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 1">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 2">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 3">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 4">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 5">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 1" data-src="https://www.youtube.com/embed/yszxOH4e5eA" onclick="chonPhim(this)">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 2" data-src="https://www.youtube.com/embed/SxS3V_-0Bzg" onclick="chonPhim(this)">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 3" data-src="https://www.youtube.com/embed/RYYAKaf2h40" onclick="chonPhim(this)">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 4" data-src="https://www.youtube.com/embed/TdhtaFWIjwI" onclick="chonPhim(this)">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 5" data-src="https://www.youtube.com/embed/yszxOH4e5eA" onclick="chonPhim(this)">
                 </div>
             </div>
 
@@ -212,11 +219,11 @@
                     <h2>Phim hài hước</h2>
                 </div>
                 <div class="danh-sach-phim">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 1">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 2">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 3">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 4">
-                    <img class="anh-phim" src="banne.jpg" alt="Phim 5">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 1" data-src="https://www.youtube.com/embed/yszxOH4e5eA" onclick="chonPhim(this)">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 2" data-src="https://www.youtube.com/embed/SxS3V_-0Bzg" onclick="chonPhim(this)">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 3" data-src="https://www.youtube.com/embed/RYYAKaf2h40" onclick="chonPhim(this)">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 4" data-src="https://www.youtube.com/embed/TdhtaFWIjwI" onclick="chonPhim(this)">
+                    <img class="anh-phim" src="banne.jpg" alt="Phim 5" data-src="https://www.youtube.com/embed/yszxOH4e5eA" onclick="chonPhim(this)">
                 </div>
             </div>
 
@@ -225,11 +232,11 @@
                     <h2>Nhân vật</h2>
                 </div>
                 <div class="danh-sach-phim">
-                    <img class="anh-nhan-vat" src="treem.jpg" alt="Nhân vật 1">
-                    <img class="anh-nhan-vat" src="treem.jpg" alt="Nhân vật 2">
-                    <img class="anh-nhan-vat" src="treem.jpg" alt="Nhân vật 3">
-                    <img class="anh-nhan-vat" src="treem.jpg" alt="Nhân vật 4">
-                    <img class="anh-nhan-vat" src="treem.jpg" alt="Nhân vật 5">
+                    <img class="anh-nhan-vat anh-tron" src="treem.jpg" alt="Nhân vật 1">
+                    <img class="anh-nhan-vat anh-tron" src="treem.jpg" alt="Nhân vật 2">
+                    <img class="anh-nhan-vat anh-tron" src="treem.jpg" alt="Nhân vật 3">
+                    <img class="anh-nhan-vat anh-tron" src="treem.jpg" alt="Nhân vật 4">
+                    <img class="anh-nhan-vat anh-tron" src="treem.jpg" alt="Nhân vật 5">
                 </div>
             </div>
 
@@ -264,5 +271,26 @@
 
         <p class="ban-quyen">@ 1997-2026 Netflix, Inc.</p>
     </footer>
+    <script>
+        // Phát video đã chọn trong iframe banner.
+        function chonPhim(anh) {
+            var video = document.getElementById("video-chinh");
+            var duongDan = anh.getAttribute("data-src");
+
+            if (video && duongDan) {
+                video.src = duongDan + "?autoplay=1&mute=1";
+                video.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+
+        // Cuộn đến khung video khi bấm banner ảnh phía trên.
+        function XemTrailer() {
+            var video = document.getElementById("video-chinh");
+
+            if (video) {
+                video.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+    </script>
 </body>
 </html>
